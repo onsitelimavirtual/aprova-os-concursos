@@ -26,9 +26,16 @@ Não avaliado = 0; Parcial = 0,5; Evidenciado = 1. Um critério só conta como e
 LIMITES
 Este protótipo é um motor local orientado por regras. Não é IA semântica, auditoria independente, certificação ASG/ESG, atestado de conformidade, scanner, SIEM, pipeline CI/CD ou integração automática com fontes corporativas. A avaliação depende da qualidade dos dados e da revisão humana. Os dados ficam no navegador deste dispositivo.</div><div class="notice">Referenciais a mapear em versões futuras: GRI/ISSB/GRI Standards conforme materialidade e jurisdição; NIST SSDF; OWASP SAMM/ASVS; SLSA; NIST CSF; e controles de privacidade e governança aplicáveis. O motor não declara conformidade com esses referenciais sem matriz formal, versão, escopo e evidências suficientes.</div><div class="actions"><button id="clearData">Apagar dados locais deste motor</button></div></div></section>
 </div></div></main><footer class="wrap footer">NAVI Intelligence Engine · protótipo local demonstrativo · <a href="../termos.html">Termos</a> · <a href="../privacidade.html">Privacidade</a> · Não inserir segredos ou dados pessoais sensíveis.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/navi-auth-config.js"></script><script src="../assets/navi-auth.js"></script>
 <script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id),KEY='navi.intelligence.engine.v1';
+(async()=>{'use strict';
+const authReady=window.NAVI_AUTH_READY;
+if(!authReady){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Autenticação indisponível. Recarregue a página.</p>');return;}
+let session;
+try{session=await authReady;}catch(error){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Não foi possível validar a sessão. Tente novamente.</p>');return;}
+if(!session?.user?.id){document.body.insertAdjacentHTML('afterbegin','<p role="alert">Entre com sua conta para acessar os dados do NAVI.</p>');return;}
+const USER_SCOPE=session.user.id;
+const $=id=>document.getElementById(id),KEY='navi.intelligence.engine.v1:'+USER_SCOPE;
 const domains={
 asg:{name:'ASG',criteria:['Materialidade e partes interessadas identificadas','Impactos ambientais relevantes mapeados','Impactos sociais e direitos considerados','Políticas e responsabilidades de governança definidas','Metas e indicadores com linha de base','Dados ASG com fonte, período e metodologia','Prestação de contas e revisão periódica']},
 software:{name:'Software Intelligence',criteria:['Requisitos e critérios de aceite rastreáveis','Arquitetura e decisões técnicas documentadas','Inventário de componentes e dependências','Observabilidade e indicadores operacionais definidos','Dívida técnica e riscos priorizados','Ciclo de vida e manutenção planejados','Documentação e conhecimento atualizados']},
@@ -65,5 +72,5 @@ $('exportReport').onclick=()=>{renderOverview();const d=dossier();const report=[
 $('clearData').onclick=()=>{if(confirm('Apagar avaliações, evidências, KPIs e ações deste navegador?')){data=blank();persist();renderCriteria();renderEvidence();renderKpis();renderActions();renderOverview()}};
 $('evDate').value=new Date().toISOString().slice(0,10);renderCriteria();renderOverview();
 })();
-</script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="./navi-ingest.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/navi-auth-config.js"></script><script src="../assets/navi-auth.js"></script>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="./navi-ingest.js"></script>
 </body></html>
