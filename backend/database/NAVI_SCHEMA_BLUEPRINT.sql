@@ -80,7 +80,8 @@ create table public.navi_assessments (
   approved_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null
+  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null (project_id),
+  unique (organization_id,id)
 );
 
 create table public.navi_evidence (
@@ -101,7 +102,8 @@ create table public.navi_evidence (
   expires_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null,
+  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null (project_id),
+  unique (organization_id,id),
   check (source_uri is null or length(source_uri) <= 2048),
   check (storage_object_path is null or length(storage_object_path) <= 512)
 );
@@ -116,7 +118,9 @@ create table public.navi_assessment_results (
   rationale text not null default '',
   assessed_by uuid not null references auth.users(id),
   assessed_at timestamptz not null default now(),
-  unique(assessment_id,criterion_id)
+  unique(assessment_id,criterion_id),
+  unique(organization_id,id),
+  foreign key (organization_id,assessment_id) references public.navi_assessments(organization_id,id) on delete cascade
 );
 
 create table public.navi_evidence_links (
@@ -126,7 +130,9 @@ create table public.navi_evidence_links (
   relationship_note text not null default '',
   created_by uuid not null references auth.users(id),
   created_at timestamptz not null default now(),
-  primary key(evidence_id,assessment_result_id)
+  primary key(evidence_id,assessment_result_id),
+  foreign key (organization_id,evidence_id) references public.navi_evidence(organization_id,id) on delete cascade,
+  foreign key (organization_id,assessment_result_id) references public.navi_assessment_results(organization_id,id) on delete cascade
 );
 
 create table public.navi_kpis (
@@ -146,7 +152,7 @@ create table public.navi_kpis (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique(organization_id,code),
-  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null
+  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null (project_id)
 );
 
 create table public.navi_kpi_observations (
@@ -178,7 +184,7 @@ create table public.navi_improvement_actions (
   completed_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null
+  foreign key (organization_id,project_id) references public.navi_projects(organization_id,id) on delete set null (project_id)
 );
 
 create table public.navi_audit_events (
