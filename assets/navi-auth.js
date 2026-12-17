@@ -25,6 +25,8 @@
   });
   const render = (session) => {
     const user = session?.user;
+    window.NAVI_AUTH_USER_ID = user?.id || null;
+    window.dispatchEvent(new CustomEvent('navi-auth-changed', { detail: { userId: window.NAVI_AUTH_USER_ID } }));
     if (user) {
       const label = user.user_metadata?.full_name || user.user_metadata?.name || user.email || 'Conta autenticada';
       say('Conectado: ' + label);
