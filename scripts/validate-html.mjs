@@ -35,6 +35,7 @@ try {
 
     for (const m of html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/g)) {
       const id = m[1] ?? m[2];
+      if (id.includes("'+") || id.includes('${')) continue; // dynamic template-generated identifiers are checked at runtime
       if (ids.has(id)) fail(`${rel}: id duplicado "${id}"`);
       ids.add(id);
     }
@@ -53,6 +54,7 @@ try {
 
     for (const m of html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
       const href = m[1] ?? m[2];
+      if (href.includes("'+") || href.includes('${')) continue; // dynamic download URLs are not local source links
       if (!href || href.startsWith('#') || /^(https?:|mailto:|tel:|data:|javascript:)/i.test(href)) continue;
       const clean = href.split('#')[0].split('?')[0];
       if (!clean) continue;
