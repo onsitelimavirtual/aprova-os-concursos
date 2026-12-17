@@ -1,0 +1,20 @@
+name: NAVI Quality Gate
+on:
+  pull_request:
+    branches: [oportunidades, feature/navi-2.0-value-platform, feature/navi-intelligence-engine-v1]
+  push:
+    branches: [feature/navi-platform-foundation-v1]
+permissions:
+  contents: read
+jobs:
+  static-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate NAVI platform structure
+        run: node scripts/validate-platform.mjs
