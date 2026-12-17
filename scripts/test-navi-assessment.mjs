@@ -50,7 +50,7 @@ r = result({ asg: { 0: { status: 'evidenced', evidenceId: 'e1' } } }, [
 assert.equal(r.score, 100);
 assert.equal(r.covered, 1);
 
-assert.match(home, /navi\.projects\.v2:\\'\+userId|navi\.projects\.v2:\$\{?userId/, 'portfolio storage must be scoped to authenticated user');
+assert.match(home, /navi\.projects\.v2:'\+userId/, 'portfolio storage must be scoped to authenticated user');
 assert.match(home, /navi-auth-changed/, 'portfolio must refresh when the authenticated account changes');
 assert.match(home, /if\(!window\.NAVI_AUTH_USER_ID\)\{alert\(/, 'saving projects must require an authenticated identity');
 assert.match(auth, /window\.NAVI_AUTH_USER_ID = user\?\.id \|\| null/, 'auth module must publish the current user ID for local scoping');
