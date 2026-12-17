@@ -8,7 +8,13 @@
 ## Escopo
 O NAVI é publicado como produto independente. Não é incorporado ao portal Lima Virtual Tecnologia.
 
-## Estratégia de produto\n- Fase atual concentrada no NAVI Web; Apps e Cyber ficam visíveis apenas como roadmap, sem acesso prematuro.\n- O Write and Back é o motor de construção da experiência: NAVI coleta requisitos e gera briefing técnico detalhado; o usuário copia o briefing, abre o editor, gera a solução e retorna para revisão.\n- A integração atual é por copiar/colar e abertura de página; não é integração de API.\n- O briefing do NAVI Web contempla tipo de site, público-alvo, páginas/seções, recursos, arquitetura, implementação, SEO, responsividade, acessibilidade e checklist QA.\n\n## Entregas
+## Estratégia de produto
+- Fase atual concentrada no NAVI Web; Apps e Cyber ficam visíveis apenas como roadmap, sem acesso prematuro.
+- O Write and Back é o motor de construção da experiência: NAVI coleta requisitos e gera briefing técnico detalhado; o usuário copia o briefing, abre o editor, gera a solução e retorna para revisão.
+- A integração atual é por copiar/colar e abertura de página; não é integração de API.
+- O briefing do NAVI Web contempla tipo de site, público-alvo, páginas/seções, recursos, arquitetura, implementação, SEO, responsividade, acessibilidade e checklist QA.
+
+## Entregas
 - `index.html`: página principal independente.
 - `assets/NAVI-logo.svg`: identidade vetorial NAVI.
 - NAVI Web, NAVI Apps e NAVI Cyber.
