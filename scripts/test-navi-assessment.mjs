@@ -2,9 +2,9 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 const html = readFileSync('intelligence/index.html', 'utf8');
-const match = html.match(/(function domainResult\\(id\\)\\{[\\s\\S]*?\\})\\nfunction renderCriteria/);
+const match = html.match(/(function domainResult\(id\)\{[\s\S]*?\})\nfunction renderCriteria/);
 assert.ok(match, 'domainResult must exist before renderCriteria');
-const calculate = new Function('domains', 'data', `return (${match[1]})`);
+const calculate = new Function('domains', 'data', \`return (\${match[1]})\`);
 const domains = { asg: { criteria: ['A', 'B', 'C'] }, bi: { criteria: ['KPI'] } };
 
 function result(assessments, evidence) {
