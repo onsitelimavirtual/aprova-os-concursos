@@ -17,6 +17,12 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
   window.NAVI_AUTH = Object.freeze({ client });
+  // Resolve the authenticated identity before account-scoped application data is initialized.
+  window.NAVI_AUTH_READY = client.auth.getSession().then(({ data, error }) => {
+    if (error) throw error;
+    window.NAVI_AUTH_USER_ID = data.session?.user?.id || null;
+    return data.session || null;
+  });
   const render = (session) => {
     const user = session?.user;
     if (user) {
