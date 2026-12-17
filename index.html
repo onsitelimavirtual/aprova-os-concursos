@@ -87,10 +87,16 @@ function makeBrief(){
  d.role,
  '',
  'ETAPAS OBRIGATÓRIAS',
- ...specific.map((x,i)=>(i+1)+'. '+x),
+ '1. Apresente sitemap, arquitetura de informação, identidade visual sugerida e componentes antes de codificar.',
+ '2. Construa a primeira versão em HTML semântico, CSS responsivo e JavaScript.',
+ '3. Inclua conteúdo inicial em português, chamadas para ação e formulários validados.',
+ '4. Implemente SEO técnico básico, metadados, acessibilidade e estados de interação.',
+ '5. Entregue estrutura de arquivos, instruções de execução e publicação estática.',
  '',
  'CRITÉRIOS DE ACEITE E QA',
- '• Todos os botões e links devem funcionar.',
+ '• Todas as rotas, âncoras, botões, links e formulários devem funcionar.',
+ '• Testar viewport mobile, tablet e desktop; evitar rolagem horizontal e conteúdo cortado.',
+ '• Conferir hierarquia visual, legibilidade, contraste, SEO e metadados.',
  '• Interface responsiva para celular e desktop.',
  '• Validar formulários e apresentar mensagens claras.',
  '• Não usar segredos, credenciais reais ou dados pessoais.',
@@ -98,7 +104,7 @@ function makeBrief(){
  '• Explicar ao aluno o que foi criado e como modificar cada parte.',
  '',
  'MODO DE TRABALHO',
- 'Implemente uma etapa por vez. Antes de ampliar o escopo, apresente a estrutura proposta. Ao final, execute uma revisão de consistência e liste testes realizados e pendências.'
+ 'Use o Write and Back como motor de construção. Apresente arquitetura, implemente o site e execute QA. Não declare testes que não executou; liste resultados, evidências, limitações e pendências.'
  ].join('\n');
  $('briefing').textContent=currentBrief;$('save').disabled=false;$('copy').disabled=false;$('copy-open').disabled=false;
 }
