@@ -27,8 +27,8 @@ header{border-bottom:1px solid #ffffff17;background:#061329eF;position:sticky;to
 <section class="section" id="laboratorios"><div class="section-head"><div><div class="eyebrow">FASE 1 · PRODUTO PRIORITÁRIO</div><h2>NAVI Web — da ideia ao site publicado</h2><p>Vamos validar primeiro o fluxo completo de construção de sites com o Write and Back. Apps e Cyber permanecem no roadmap, sem dividir o foco desta etapa.</p></div></div>
 <div class="lab-grid">
 <article class="lab web"><div class="lab-icon">⌘</div><h3>NAVI Web</h3><p>Planeje, gere, revise e valide um site responsivo com estrutura profissional, conteúdo, navegação, formulários e critérios de qualidade. O Write and Back será o motor de construção nesta fase.</p><div class="meta">ATIVO AGORA · HTML, CSS, JAVASCRIPT E QA</div><button class="btn primary" data-lab="web">Iniciar NAVI Web →</button></article>
-<article class="lab apps"><div class="lab-icon">▣</div><h3>NAVI Apps</h3><p>Próxima etapa: transformar o método validado no NAVI Web em protótipos de aplicativos, com fluxos, telas, regras de negócio e dados.</p><div class="meta">ROADMAP · APÓS HOMOLOGAÇÃO DO NAVI WEB</div><button class="btn" type="button" disabled aria-disabled="true">Em preparação</button></article>
-<article class="lab cyber"><div class="lab-icon">⬡</div><h3>NAVI Cyber</h3><p>Etapa posterior: laboratório defensivo de resposta a incidentes, com cenários sintéticos, triagem, evidências, ações e relatórios.</p><div class="meta">ROADMAP · APÓS NAVI WEB E NAVI APPS</div><button class="btn" type="button" disabled aria-disabled="true">Em preparação</button></article>
+<article class="lab apps"><div class="lab-icon">▣</div><h3>NAVI Apps</h3><p>Planeje e construa protótipos navegáveis: mapa de telas, jornadas, regras de negócio, validações e dados fictícios.</p><div class="meta">LABORATÓRIO ATIVO · PROTOTIPAGEM DE APLICATIVOS</div><a class="btn primary" href="./apps/">Abrir NAVI Apps →</a></article>
+<article class="lab cyber"><div class="lab-icon">⬡</div><h3>NAVI Cyber</h3><p>Treine análise e resposta a incidentes em cenários fictícios: classificação, triagem, preservação de evidências, contenção simulada e relatório.</p><div class="meta">LABORATÓRIO ATIVO · SIMULAÇÃO DEFENSIVA</div><a class="btn primary" href="./cyber/">Abrir NAVI Cyber →</a></article>
 </div></section>
 <section class="section" id="construtor"><div class="section-head"><div><div class="eyebrow">MOTOR DE CONSTRUÇÃO · WRITE AND BACK</div><h2>Defina o site. Gere o plano de construção.</h2><p>O NAVI Web transforma seu briefing em uma especificação profissional para o Write and Back produzir a primeira versão. Depois, você retorna ao ciclo de revisão e QA.</p></div></div>
 <div class="workspace"><div class="panel"><h3 id="builder-title">Seu projeto começa aqui</h3><p id="builder-desc">Escolha um laboratório ou preencha os campos para preparar seu primeiro desafio.</p>
@@ -60,18 +60,14 @@ function chooseLab(lab){$('project-lab').value=lab;$('builder-title').textConten
 document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>chooseLab(b.dataset.lab)));
 $('project-lab').addEventListener('change',e=>{const d=defaults[e.target.value];$('builder-title').textContent=d.title;$('builder-desc').textContent=d.desc;});
 function makeBrief(){
- const lab='web',d=defaults[lab],name=$('project-name').value.trim()||'Projeto de aprendizagem NAVI';
+ const lab=$('project-lab').value||'web',d=defaults[lab],name=$('project-name').value.trim()||'Projeto de aprendizagem NAVI';
  const idea=$('project-idea').value.trim(),features=$('project-features').value.trim(),level=$('project-level').value,siteType=$('site-type').value,audience=$('site-audience').value.trim(),pages=$('site-pages').value.trim();
  if(idea.length<20){alert('Descreva a ideia com pelo menos 20 caracteres para gerar um briefing útil.');$('project-idea').focus();return;}
- const specific=lab==='web'
- ? ['Estruture uma página inicial clara e responsiva.','Implemente navegação funcional, formulário com validação local e estados de sucesso/erro.','Garanta acessibilidade básica, contraste, foco por teclado e adaptação mobile.','Inclua instruções para executar localmente e uma lista de testes manuais.']
- : lab==='apps'
- ? ['Mapeie as telas e a jornada principal do usuário.','Defina entidades, campos, regras de validação e estados vazios/carregando/erro.','Implemente um protótipo frontend navegável com dados fictícios e sem credenciais.','Documente os pontos de integração futura com autenticação e banco de dados, sem implementá-los agora.']
- : ['Crie cadastro e classificação de incidentes com severidade, status, ativo afetado e responsável fictícios.','Implemente linha do tempo, triagem, ações de contenção simuladas, recuperação e encerramento.','Inclua painel com métricas e relatório exportável usando somente dados sintéticos.','Não inclua exploração, malware, coleta de credenciais ou ações em redes/sistemas reais.'];
+ 
  currentBrief=[
  'NAVI — BRIEFING DE CONSTRUÇÃO ASSISTIDA',
- 'Laboratório: NAVI Web',
- 'Tipo de site: '+siteType,
+ 'Laboratório: '+({web:'NAVI Web',apps:'NAVI Apps',cyber:'NAVI Cyber'}[lab]),
+ 'Tipo de projeto: '+(lab==='web'?siteType:lab==='apps'?'Aplicativo / protótipo':'Simulação defensiva'),
  'Público-alvo: '+(audience||'A definir com base no objetivo'),
  'Páginas/seções: '+(pages||'Propor arquitetura mínima adequada'),
  'Projeto: '+name,
@@ -82,6 +78,9 @@ function makeBrief(){
  '',
  'RECURSOS DESEJADOS',
  features||'Propor recursos mínimos coerentes com o objetivo e explicar as escolhas.',
+ '',
+ 'ESCOPO ESPECÍFICO DO LABORATÓRIO',
+ ...(lab==='web'?['Construir site responsivo com navegação, formulários validados, acessibilidade, SEO básico e instruções de publicação.']:lab==='apps'?['Mapear jornada, telas, componentes, entidades, regras de negócio e estados de interface.','Criar protótipo navegável com dados fictícios, validações e persistência local opcional.','Não incluir credenciais, pagamentos reais ou backend sem configuração e revisão explícitas.']:['Usar exclusivamente cenários, ativos, usuários e indicadores fictícios.','Treinar classificação, triagem, preservação de evidências, contenção simulada, recuperação e lições aprendidas.','Não executar varredura, exploração, malware, coleta de credenciais, comandos ou ações em sistemas reais.']),
  '',
  'INSTRUÇÃO AO WRITE AND BACK',
  d.role,
