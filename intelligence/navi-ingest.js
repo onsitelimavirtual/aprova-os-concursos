@@ -1,7 +1,12 @@
-(() => {
+(async () => {
 'use strict';
+const authReady=window.NAVI_AUTH_READY;
+if(!authReady)return;
+let session;
+try{session=await authReady;}catch(error){return;}
+if(!session?.user?.id)return;
 const $ = id => document.getElementById(id);
-const STORE = 'navi.intelligence.ingestion.v1';
+const STORE = 'navi.intelligence.ingestion.v1:'+session.user.id;
 const MAX_FILE = 15 * 1024 * 1024;
 let extracted = '';
 let sourceName = '';
