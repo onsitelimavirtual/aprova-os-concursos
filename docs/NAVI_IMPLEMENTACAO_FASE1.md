@@ -69,3 +69,32 @@ A existência do commit na branch confirma a integração do código ao reposit�
 A versão pode ser apresentada como release de software estático com três laboratórios e documentação pública depois de confirmada a publicação e concluída a homologação acima. Não anunciar backend, IA integrada, sincronização, execução automática, certificação profissional ou garantia de resultados, pois esses recursos não fazem parte da arquitetura atual.
 
 **Estado registrado neste documento:** código consolidado na branch `oportunidades`; publicação pública e testes reais de ponta a ponta ainda não foram comprovados nesta verificação.
+
+## 10. NAVI Studio 2.0 — incremento funcional em homologação
+
+Foi criada a página independente `studio/index.html`, integrada à página principal por navegação e card próprio. O módulo reúne:
+
+- **Projeto e requisitos:** cadastro de problema, público, resultado esperado, funcionalidades, restrições e critérios de aceite.
+- **Quality Engine:** pontuação heurística transparente de 0 a 100, com pesos publicados na lógica do navegador e recomendações para lacunas. Mede completude estrutural dos campos; não é avaliação semântica por IA nem certificação.
+- **Prompt Optimizer:** monta instruções portáveis para ambiente neutro, assistente conversacional, IDE/agente ou equipe de desenvolvimento. Não realiza chamadas a modelos externos.
+- **QA Lab:** gera matriz inicial de testes funcionais, navegação, responsividade, validação, acessibilidade e requisitos informados. O executor registra Pendente, Aprovado, Reprovado ou Bloqueado; o NAVI não executa os testes no software avaliado.
+- **Template Hub:** modelos iniciais para portal institucional, sistema administrativo, plataforma educacional e loja demonstrativa.
+- **Documentation Studio:** gera documento Markdown de escopo e checklist de homologação.
+- **Meus projetos:** armazenamento local, importação e exportação JSON e exportação CSV da matriz QA.
+
+### Persistência e limites
+
+O Studio usa `localStorage` no navegador/dispositivo atual. Não possui backend, autenticação, sincronização, colaboração multiusuário, execução de código, integração com IA externa, testes automatizados do produto avaliado ou certificação de conformidade. A importação/exportação permite transferência manual dos dados, sem sincronização automática. Não armazenar segredos, credenciais ou dados sensíveis.
+
+### Critérios de validação específicos
+
+- [ ] Validar pontuação com campos vazios, parciais e completos e conferir soma dos pesos.
+- [ ] Confirmar que requisitos são convertidos em casos de teste.
+- [ ] Alterar estados de QA e verificar contagens.
+- [ ] Exportar e reimportar portfólio JSON em outro navegador.
+- [ ] Exportar CSV e Markdown e conferir codificação/conteúdo.
+- [ ] Testar falhas de armazenamento local, entradas longas e caracteres especiais.
+- [ ] Testar todos os módulos em Android e desktop, teclado e leitor de tela.
+- [ ] Confirmar que nenhuma interface afirma ter executado testes, IA ou auditoria não realizados.
+
+**Estado deste incremento:** código adicionado na branch `feature/navi-2.0-value-platform`; ainda depende de revisão de código, testes reais, aprovação e integração na branch de publicação antes de ser considerado release público.
