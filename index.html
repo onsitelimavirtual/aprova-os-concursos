@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061329">
+<meta name="description" content="NAVI — laboratório de aprendizagem prática com inteligência artificial. Construa sites, aplicativos e soluções defensivas de cibersegurança.">
+<title>NAVI | Núcleo de Aprendizagem Virtual Inteligente</title>
+<link rel="icon" href="./assets/NAVI-logo.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#061329;--panel:#0c203c;--panel2:#102b4b;--line:#214466;--text:#f5f8ff;--muted:#a9bdd4;--cyan:#12c9e9;--blue:#1675e8;--violet:#9c69f5;--orange:#ff9417;--green:#42d5a2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#123b68 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7cecff;outline-offset:3px}.wrap{width:min(1240px,calc(100% - 34px));margin:auto}
+header{border-bottom:1px solid #ffffff17;background:#061329eF;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}.top{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px}.brand img{width:166px;max-width:38vw;height:auto}.brand small{display:block;color:#91aac8;font-size:10px;letter-spacing:.17em;font-weight:800}.topnav{display:flex;gap:8px;flex-wrap:wrap}.topnav a{padding:8px 11px;border-radius:9px;color:#c6d7eb;font-size:12px;font-weight:750}.topnav a:hover{background:#ffffff12}
+.hero{padding:48px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}.eyebrow{font-size:11px;letter-spacing:.2em;font-weight:900;color:var(--cyan)}h1{font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.06em;margin:15px 0}.gradient{background:linear-gradient(90deg,#fff 10%,#6fe9ff 56%,#ffad43);color:transparent;background-clip:text}.lead{color:#c1d2e5;font-size:clamp(15px,1.7vw,19px);max-width:690px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid #45617f;background:#112b49;color:#e9f5ff;border-radius:12px;padding:12px 16px;font-size:13px;font-weight:850;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.btn.primary{background:linear-gradient(110deg,#087edc,#10c8e7);border:0;color:#03172d;box-shadow:0 10px 28px #06bce733}.btn.orange{background:linear-gradient(110deg,#f36c12,#ffb11e);border:0;color:#251100}.hero-art{border:1px solid #285079;border-radius:26px;padding:20px;background:linear-gradient(145deg,#0d2a4c,#07182f);box-shadow:0 25px 80px #0005}.hero-art img{width:100%;display:block;border-radius:16px}.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.pill{border:1px solid #ffffff20;background:#ffffff08;padding:6px 10px;border-radius:99px;color:#c4d8ec;font-size:11px;font-weight:750}
+.section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:19px}.section-head h2{font-size:clamp(25px,4vw,36px);letter-spacing:-.04em;margin:5px 0}.section-head p{color:var(--muted);margin:0;max-width:690px}.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lab{border:1px solid var(--line);border-radius:20px;padding:21px;background:linear-gradient(150deg,#102b4b,#091a33);display:flex;flex-direction:column;min-height:270px;position:relative;overflow:hidden}.lab:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff12;border-radius:50%;right:-75px;top:-90px;box-shadow:0 0 0 25px #ffffff05}.lab.web{border-color:#087edc88}.lab.apps{border-color:#9c69f588}.lab.cyber{border-color:#ff941788}.lab-icon{font-size:28px}.lab h3{font-size:21px;margin:12px 0 5px}.lab p{color:#b3c7dd;font-size:13px;margin:0 0 16px}.lab .btn{margin-top:auto;position:relative}.lab .meta{font-size:10px;color:#829bb7;margin:0 0 13px}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{border:1px solid var(--line);border-radius:18px;background:#0c203c;padding:20px}.panel h3{margin:0 0 7px;font-size:17px}.panel p{color:var(--muted);font-size:12px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:800;margin-bottom:6px;color:#dbe9f8}.field input,.field textarea,.field select{width:100%;border:1px solid #35516e;border-radius:10px;background:#06172d;color:#f3f8ff;padding:11px 12px}.field textarea{min-height:94px;resize:vertical}.field input::placeholder,.field textarea::placeholder{color:#6f88a5}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.output{min-height:170px;white-space:pre-wrap;background:#06172d;border:1px solid #284866;border-radius:12px;padding:14px;color:#cde6fb;font:12px/1.7 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.small{font-size:11px;color:#91a9c3}.saved-list{display:grid;gap:9px}.saved-item{border:1px solid #294968;border-radius:12px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#081a31}.saved-item strong{font-size:12px}.saved-item small{display:block;color:#91a9c3;font-size:10px}.saved-item button{border:1px solid #42617e;background:#102b49;color:#d7e8f8;border-radius:8px;padding:7px 9px;font-size:10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.flow-step{border:1px solid #274765;border-radius:14px;background:#0b203b;padding:14px}.flow-step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#0d74c9;color:white}.flow-step:nth-child(2) b,.flow-step:nth-child(4) b{background:#8055d9}.flow-step:nth-child(5) b{background:#f28a13}.flow-step strong{display:block;margin:9px 0 3px;font-size:12px}.flow-step small{color:#9fb4cb;font-size:10px}
+.notice{border:1px solid #735e2b;background:#2a2417;color:#f6dca3;border-radius:12px;padding:13px 15px;font-size:11px;margin-top:16px}.footer{border-top:1px solid #ffffff16;padding:24px 0 32px;color:#819ab6;font-size:11px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{max-width:620px}.lab-grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}.top{padding:12px 0;align-items:flex-start;flex-direction:column}.brand img{width:148px}.topnav{width:100%;overflow:auto;flex-wrap:nowrap}.topnav a{white-space:nowrap}.hero{padding:32px 0 20px}.hero-art{padding:10px}.lab-grid,.workspace,.field-grid{grid-template-columns:1fr}.lab{min-height:unset}.section{padding:26px 0}.section-head{display:block}.flow{grid-template-columns:1fr 1fr}.flow-step{padding:11px}.flow-step:last-child{grid-column:span 2}.btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/"><img src="./assets/NAVI-logo.svg" alt="NAVI"><span><small>LIMA VIRTUAL · TECNOLOGIA E EDUCAÇÃO</small></span></a><nav class="topnav" aria-label="Navegação NAVI"><a href="#laboratorios">Laboratórios</a><a href="#construtor">Começar projeto</a><a href="#meus-projetos">Meus projetos</a><a href="https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/">Portal Lima Virtual</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">APRENDIZAGEM POR CONSTRUÇÃO · IA COMO COPILOTO</div><h1>Aprenda tecnologia.<br><span class="gradient">Construa o que imagina.</span></h1><p class="lead">Um núcleo prático para transformar ideias em sites, aplicativos e soluções defensivas de cibersegurança. Você descreve o objetivo, recebe um roteiro técnico e evolui o projeto com apoio do Write and Back.</p><div class="hero-actions"><a class="btn primary" href="#laboratorios">Explorar laboratórios <span>→</span></a><a class="btn" href="#construtor">Criar meu primeiro projeto</a></div><div class="hero-pills"><span class="pill">Prática guiada</span><span class="pill">Projetos de portfólio</span><span class="pill">IA como copiloto</span><span class="pill">QA por etapas</span></div></div><div class="hero-art"><img src="./assets/NAVI-logo.svg" alt="Identidade visual NAVI"><p class="small">NAVI — Núcleo de Aprendizagem Virtual Inteligente</p></div></section>
+<section class="section" id="laboratorios"><div class="section-head"><div><div class="eyebrow">FASE 1 · PRODUTO PRIORITÁRIO</div><h2>NAVI Web — da ideia ao site publicado</h2><p>Vamos validar primeiro o fluxo completo de construção de sites com o Write and Back. Apps e Cyber permanecem no roadmap, sem dividir o foco desta etapa.</p></div></div>
+<div class="lab-grid">
+<article class="lab web"><div class="lab-icon">⌘</div><h3>NAVI Web</h3><p>Planeje, gere, revise e valide um site responsivo com estrutura profissional, conteúdo, navegação, formulários e critérios de qualidade. O Write and Back será o motor de construção nesta fase.</p><div class="meta">ATIVO AGORA · HTML, CSS, JAVASCRIPT E QA</div><button class="btn primary" data-lab="web">Iniciar NAVI Web →</button></article>
+<article class="lab apps"><div class="lab-icon">▣</div><h3>NAVI Apps</h3><p>Próxima etapa: transformar o método validado no NAVI Web em protótipos de aplicativos, com fluxos, telas, regras de negócio e dados.</p><div class="meta">ROADMAP · APÓS HOMOLOGAÇÃO DO NAVI WEB</div><button class="btn" type="button" disabled aria-disabled="true">Em preparação</button></article>
+<article class="lab cyber"><div class="lab-icon">⬡</div><h3>NAVI Cyber</h3><p>Etapa posterior: laboratório defensivo de resposta a incidentes, com cenários sintéticos, triagem, evidências, ações e relatórios.</p><div class="meta">ROADMAP · APÓS NAVI WEB E NAVI APPS</div><button class="btn" type="button" disabled aria-disabled="true">Em preparação</button></article>
+</div></section>
+<section class="section" id="construtor"><div class="section-head"><div><div class="eyebrow">MOTOR DE CONSTRUÇÃO · WRITE AND BACK</div><h2>Defina o site. Gere o plano de construção.</h2><p>O NAVI Web transforma seu briefing em uma especificação profissional para o Write and Back produzir a primeira versão. Depois, você retorna ao ciclo de revisão e QA.</p></div></div>
+<div class="workspace"><div class="panel"><h3 id="builder-title">Seu projeto começa aqui</h3><p id="builder-desc">Escolha um laboratório ou preencha os campos para preparar seu primeiro desafio.</p>
+<div class="field"><label for="project-name">Nome do projeto</label><input id="project-name" maxlength="70" placeholder="Ex.: Meu site profissional"></div>
+<div class="field"><label for="project-idea">O que você quer construir?</label><textarea id="project-idea" maxlength="1200" placeholder="Descreva o problema que deseja resolver, quem vai utilizar e o que o projeto precisa fazer."></textarea></div>
+<div class="field-grid"><div class="field"><label for="project-level">Nível de experiência</label><select id="project-level"><option>Iniciante</option><option>Intermediário</option><option>Avançado</option></select></div><div class="field"><label for="site-type">Tipo de site</label><select id="site-type"><option>Site institucional</option><option>Landing page</option><option>Portfólio profissional</option><option>Blog ou portal de conteúdo</option><option>Catálogo de produtos/serviços</option><option>Área educacional</option><option>Outro</option></select></div></div><input type="hidden" id="project-lab" value="web">
+<div class="field"><label for="site-audience">Público-alvo</label><input id="site-audience" maxlength="180" placeholder="Ex.: pequenos negócios, estudantes, clientes"></div><div class="field"><label for="site-pages">Páginas e seções desejadas</label><input id="site-pages" maxlength="300" placeholder="Ex.: início, sobre, serviços, contato, perguntas frequentes"></div><div class="field"><label for="project-features">Recursos essenciais</label><input id="project-features" maxlength="300" placeholder="Ex.: menu, formulário, busca, botão WhatsApp, SEO"></div>
+<div class="actions"><button class="btn primary" id="generate">Gerar briefing do projeto</button><button class="btn" id="save" disabled>Salvar rascunho</button></div>
+<p class="small">Não inclua senhas, chaves de API, dados pessoais sensíveis ou informações reais de incidentes.</p></div>
+<div class="panel"><h3>Briefing técnico gerado pelo NAVI</h3><p>Revise o escopo antes de encaminhar para o Write and Back.</p><div id="briefing" class="output" aria-live="polite">Seu briefing aparecerá aqui depois que você descrever o projeto e selecionar “Gerar briefing do projeto”.</div><div class="actions"><button class="btn primary" id="copy-open" disabled>Copiar briefing e abrir Write and Back ↗</button><button class="btn" id="copy" disabled>Copiar briefing</button></div><p class="small">O Write and Back abre em outra aba. Cole o briefing no campo de instruções para gerar a primeira versão.</p></div></div>
+<div class="notice"><strong>Fase 1 — ambiente sem backend:</strong> os rascunhos ficam somente neste navegador/dispositivo. Login, sincronização entre dispositivos, execução de IA dentro do NAVI, publicação de projetos e certificação serão conectados na próxima etapa de backend. O NAVI não solicita nem armazena credenciais de terceiros.</div>
+</section>
+<section class="section" id="meus-projetos"><div class="section-head"><div><div class="eyebrow">SEU PORTFÓLIO</div><h2>Meus projetos</h2><p>Rascunhos criados neste dispositivo.</p></div><button class="btn" id="refresh">Atualizar lista</button></div><div id="saved-projects" class="saved-list"><p class="small">Nenhum projeto salvo ainda.</p></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">MÉTODO NAVI</div><h2>Da ideia à entrega</h2></div></div><div class="flow"><div class="flow-step"><b>1</b><strong>Descreva</strong><small>Defina o problema e o usuário.</small></div><div class="flow-step"><b>2</b><strong>Gere com IA</strong><small>Prepare requisitos e instruções.</small></div><div class="flow-step"><b>3</b><strong>Visualize</strong><small>Analise a primeira versão.</small></div><div class="flow-step"><b>4</b><strong>Aprimore e teste</strong><small>Revise, corrija e valide.</small></div><div class="flow-step"><b>5</b><strong>Documente</strong><small>Registre evidências e entrega.</small></div></div></section>
+</main>
+<footer class="footer"><div class="wrap">NAVI · Núcleo de Aprendizagem Virtual Inteligente · Uma iniciativa Lima Virtual. <a href="https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/">Voltar ao portal principal</a>.</div></footer>
+<script>
+(function(){
+'use strict';
+const WB='https://onsitelimavirtual.github.io/Lima-virtual-tecnologia/cursos/write-and-back-educacional.html';
+const defaults={
+ web:{title:'NAVI Web — Construção de sites',desc:'Crie um site responsivo, acessível e funcional, começando por uma página clara e evoluindo em pequenos incrementos.',role:'Atue como engenheiro frontend e instrutor. Gere HTML semântico, CSS responsivo e JavaScript simples, explicando as decisões.'},
+ apps:{title:'NAVI Apps — Construção de aplicativos',desc:'Estruture um aplicativo com fluxo de telas, regras de negócio, validações e dados simulados. Não configure backend ou credenciais nesta fase.',role:'Atue como arquiteto de aplicações e instrutor. Proponha componentes, estados, fluxos e um protótipo frontend funcional com dados fictícios.'},
+ cyber:{title:'NAVI Cyber — Resposta a incidentes',desc:'Construa um protótipo defensivo de gestão de incidentes com dados sintéticos e ambiente totalmente simulado.',role:'Atue como engenheiro de segurança defensiva. Construa um sistema de gestão de incidentes (IRM) com dados sintéticos, sem varredura, exploração, persistência ou interação com sistemas reais.'}
+};
+let currentBrief='';
+const $=id=>document.getElementById(id);
+function chooseLab(lab){$('project-lab').value=lab;$('builder-title').textContent=defaults[lab].title;$('builder-desc').textContent=defaults[lab].desc;$('construtor').scrollIntoView({behavior:'smooth'});}
+document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>chooseLab(b.dataset.lab)));
+$('project-lab').addEventListener('change',e=>{const d=defaults[e.target.value];$('builder-title').textContent=d.title;$('builder-desc').textContent=d.desc;});
+function makeBrief(){
+ const lab='web',d=defaults[lab],name=$('project-name').value.trim()||'Projeto de aprendizagem NAVI';
+ const idea=$('project-idea').value.trim(),features=$('project-features').value.trim(),level=$('project-level').value,siteType=$('site-type').value,audience=$('site-audience').value.trim(),pages=$('site-pages').value.trim();
+ if(idea.length<20){alert('Descreva a ideia com pelo menos 20 caracteres para gerar um briefing útil.');$('project-idea').focus();return;}
+ const specific=lab==='web'
+ ? ['Estruture uma página inicial clara e responsiva.','Implemente navegação funcional, formulário com validação local e estados de sucesso/erro.','Garanta acessibilidade básica, contraste, foco por teclado e adaptação mobile.','Inclua instruções para executar localmente e uma lista de testes manuais.']
+ : lab==='apps'
+ ? ['Mapeie as telas e a jornada principal do usuário.','Defina entidades, campos, regras de validação e estados vazios/carregando/erro.','Implemente um protótipo frontend navegável com dados fictícios e sem credenciais.','Documente os pontos de integração futura com autenticação e banco de dados, sem implementá-los agora.']
+ : ['Crie cadastro e classificação de incidentes com severidade, status, ativo afetado e responsável fictícios.','Implemente linha do tempo, triagem, ações de contenção simuladas, recuperação e encerramento.','Inclua painel com métricas e relatório exportável usando somente dados sintéticos.','Não inclua exploração, malware, coleta de credenciais ou ações em redes/sistemas reais.'];
+ currentBrief=[
+ 'NAVI — BRIEFING DE CONSTRUÇÃO ASSISTIDA',
+ 'Laboratório: NAVI Web',
+ 'Tipo de site: '+siteType,
+ 'Público-alvo: '+(audience||'A definir com base no objetivo'),
+ 'Páginas/seções: '+(pages||'Propor arquitetura mínima adequada'),
+ 'Projeto: '+name,
+ 'Nível do aluno: '+level,
+ '',
+ 'OBJETIVO E CONTEXTO',
+ idea,
+ '',
+ 'RECURSOS DESEJADOS',
+ features||'Propor recursos mínimos coerentes com o objetivo e explicar as escolhas.',
+ '',
+ 'INSTRUÇÃO AO WRITE AND BACK',
+ d.role,
+ '',
+ 'ETAPAS OBRIGATÓRIAS',
+ '1. Apresente sitemap, arquitetura de informação, identidade visual sugerida e componentes antes de codificar.',
+ '2. Construa a primeira versão em HTML semântico, CSS responsivo e JavaScript.',
+ '3. Inclua conteúdo inicial em português, chamadas para ação e formulários validados.',
+ '4. Implemente SEO técnico básico, metadados, acessibilidade e estados de interação.',
+ '5. Entregue estrutura de arquivos, instruções de execução e publicação estática.',
+ '',
+ 'CRITÉRIOS DE ACEITE E QA',
+ '• Todas as rotas, âncoras, botões, links e formulários devem funcionar.',
+ '• Testar viewport mobile, tablet e desktop; evitar rolagem horizontal e conteúdo cortado.',
+ '• Conferir hierarquia visual, legibilidade, contraste, SEO e metadados.',
+ '• Interface responsiva para celular e desktop.',
+ '• Validar formulários e apresentar mensagens claras.',
+ '• Não usar segredos, credenciais reais ou dados pessoais.',
+ '• Entregar código organizado, instruções de execução e limitações conhecidas.',
+ '• Explicar ao aluno o que foi criado e como modificar cada parte.',
+ '',
+ 'MODO DE TRABALHO',
+ 'Use o Write and Back como motor de construção. Apresente arquitetura, implemente o site e execute QA. Não declare testes que não executou; liste resultados, evidências, limitações e pendências.'
+ ].join('\n');
+ $('briefing').textContent=currentBrief;$('save').disabled=false;$('copy').disabled=false;$('copy-open').disabled=false;
+}
+$('generate').addEventListener('click',makeBrief);
+async function copyBrief(){if(!currentBrief)return false;try{await navigator.clipboard.writeText(currentBrief);return true;}catch(e){const t=document.createElement('textarea');t.value=currentBrief;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();return ok;}}
+$('copy').addEventListener('click',async()=>{const ok=await copyBrief();$('copy').textContent=ok?'Copiado ✓':'Não foi possível copiar';});
+$('copy-open').addEventListener('click',async()=>{const ok=await copyBrief();if(!ok){alert('Não foi possível copiar automaticamente. Use “Copiar briefing” e tente novamente.');return;}window.open(WB,'_blank','noopener');$('copy-open').textContent='Briefing copiado · editor aberto ✓';});
+function readSaved(){try{return JSON.parse(localStorage.getItem('navi.projects.v1')||'[]')}catch(e){return[]}}
+function writeSaved(items){try{localStorage.setItem('navi.projects.v1',JSON.stringify(items));return true}catch(e){alert('O navegador não permitiu salvar este rascunho.');return false;}}
+$('save').addEventListener('click',()=>{if(!currentBrief)return;const items=readSaved();items.unshift({id:Date.now(),name:$('project-name').value.trim()||'Projeto NAVI',lab:$('project-lab').value,created:new Date().toLocaleString('pt-BR'),brief:currentBrief});if(writeSaved(items.slice(0,30))){renderSaved();$('save').textContent='Salvo ✓';}});
+function renderSaved(){const items=readSaved(),root=$('saved-projects');root.innerHTML='';if(!items.length){root.innerHTML='<p class="small">Nenhum projeto salvo ainda.</p>';return;}items.forEach(item=>{const row=document.createElement('div');row.className='saved-item';const info=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=item.name;small.textContent=({web:'NAVI Web',apps:'NAVI Apps',cyber:'NAVI Cyber'}[item.lab]||'NAVI')+' · '+item.created;info.append(strong,small);const actions=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');open.textContent='Abrir';open.addEventListener('click',()=>{currentBrief=item.brief;$('briefing').textContent=item.brief;$('copy').disabled=false;$('copy-open').disabled=false;$('save').disabled=false;$('project-name').value=item.name;$('project-lab').value=item.lab;$('construtor').scrollIntoView({behavior:'smooth'});});del.textContent='Excluir';del.addEventListener('click',()=>{writeSaved(readSaved().filter(x=>x.id!==item.id));renderSaved();});actions.append(open,del);row.append(info,actions);root.append(row);});}
+$('refresh').addEventListener('click',renderSaved);renderSaved();
+})();
+</script>
+</body></html>

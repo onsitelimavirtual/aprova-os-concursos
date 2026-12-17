@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="title desc">
+<title id="title">NAVI — Núcleo de Aprendizagem Virtual Inteligente</title><desc id="desc">Símbolo N V em ciano e laranja com circuito neural, acompanhado do nome NAVI.</desc>
+<defs><linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22e5ef"/><stop offset="1" stop-color="#0759d8"/></linearGradient><linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffc21c"/><stop offset="1" stop-color="#f45a0b"/></linearGradient></defs>
+<rect width="640" height="220" rx="24" fill="#06132b"/>
+<g transform="translate(25 20)">
+<path d="M15 150 65 42Q72 27 89 27h35l63 111 42-77q8-14 24-14h24l-72 127q-8 14-24 14h-25L104 77 72 151H15Z" fill="url(#cyan)"/>
+<path d="m205 151 62-111q8-14 24-14h26l-31 56h35l-55 83q-9 14-25 14h-36Z" fill="url(#orange)"/>
+<path d="M18 169Q120 202 266 156" fill="none" stroke="url(#cyan)" stroke-width="5" stroke-linecap="round"/>
+<path d="M18 169q-8-18 11-35" fill="none" stroke="#ff9b17" stroke-width="5" stroke-linecap="round"/>
+<circle cx="29" cy="132" r="6" fill="#ffb51b"/>
+<path d="M146 8a42 42 0 0 1 84 0" fill="none" stroke="#10c9ec" stroke-width="4" opacity=".75"/>
+<g fill="none" stroke="#14c9e9" stroke-width="3" stroke-linecap="round"><path d="M165 48V29m0 19-14 10m14-10 14 10"/><circle cx="165" cy="24" r="5"/><circle cx="150" cy="61" r="4"/><circle cx="179" cy="61" r="4"/></g>
+</g>
+<text x="330" y="107" fill="#fff" font-family="Arial,sans-serif" font-size="78" font-weight="900" letter-spacing="2">NAVI</text>
+<text x="333" y="140" fill="#d8e7ff" font-family="Arial,sans-serif" font-size="15" font-weight="600">NÚCLEO DE APRENDIZAGEM</text>
+<text x="333" y="162" fill="#d8e7ff" font-family="Arial,sans-serif" font-size="15" font-weight="600">VIRTUAL INTELIGENTE</text>
+<rect x="333" y="179" width="95" height="4" rx="2" fill="#12d2e8"/><rect x="434" y="179" width="48" height="4" rx="2" fill="#ff9417"/>
+</svg>
