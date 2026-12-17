@@ -29,6 +29,12 @@ r = result({ asg: { 0: { status: 'evidenced', evidenceId: 'e1' } } }, [
 assert.equal(r.score, 50, 'evidence from another domain must not support criterion');
 assert.equal(r.covered, 0);
 
+r = result({ asg: { 0: { status: 'partial', evidenceId: 'e1' } } }, [
+  { id: 'e1', domain: 'asg', status: 'reviewed' }
+]);
+assert.equal(r.score, 50, 'reviewed evidence does not override a partial declaration');
+assert.equal(r.covered, 0, 'coverage requires both an evidenced declaration and reviewed linked evidence');
+
 r = result({ asg: { 0: { status: 'evidenced', evidenceId: 'e1' }, 1: { status: 'partial', evidenceId: '' } } }, [
   { id: 'e1', domain: 'asg', status: 'reviewed' }
 ]);
