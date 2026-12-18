@@ -9,7 +9,7 @@ const apps = readFileSync('apps/index.html', 'utf8');
 assert.match(home, /NAVI v4\.0 · Homologação/, 'homologation footer must display NAVI v4.0');
 assert.doesNotMatch(home, /NAVI v3\.0 · Integração/, 'homologation footer must not retain the v3.0 label');
 assert.match(home, /class="footer-links"/, 'footer links must use responsive grouped layout');
-assert.match(studio, /navi\.studio\.projects\.v3:\\'\+window\.NAVI_AUTH_USER_ID/, 'Studio projects must be scoped to the authenticated account');
+assert.match(studio, /navi\\.studio\\.projects\\.v3:'\\+window\\.NAVI_AUTH_USER_ID/, 'Studio projects must be scoped to the authenticated account');
 assert.match(studio, /if\(!window\.NAVI_AUTH_USER_ID\)/, 'Studio save must require an authenticated account');
 assert.match(studio, /navi-auth-changed/, 'Studio portfolio must refresh after authentication changes');
 assert.match(apps, /navi\.apps\.draft\.v2:\\'\+window\.NAVI_AUTH_USER_ID/, 'Apps drafts must be scoped to the authenticated account');
