@@ -15,6 +15,9 @@ assert.match(studio, /navi-auth-changed/, 'Studio portfolio must refresh after a
 assert.match(apps, /navi\.apps\.draft\.v2:\\'\+window\.NAVI_AUTH_USER_ID/, 'Apps drafts must be scoped to the authenticated account');
 assert.match(apps, /NAVI_AUTH_READY\.then/, 'Apps must wait for session resolution before loading drafts');
 assert.match(apps, /data-auth-google/, 'Apps must expose the shared Google sign-in control');
+assert.match(html, /navi_intelligence_state/, 'Intelligence data must synchronize to the isolated Supabase state table');
+assert.match(html, /navi_indicator_runs/, 'Automatic KPI calculations must persist execution history');
+assert.match(html, /function computeAuto/, 'Internal NAVI KPI formulas must be calculated automatically');
 const match = html.match(/(function domainResult\(id\)\{[\s\S]*?\})\nfunction renderCriteria/);
 assert.ok(match, 'domainResult must exist before renderCriteria');
 const calculate = new Function('domains', 'data', 'return (' + match[1] + ')');
