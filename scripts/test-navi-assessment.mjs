@@ -17,6 +17,7 @@ assert.match(apps, /NAVI_AUTH_READY\.then/, 'Apps must wait for session resoluti
 assert.match(apps, /data-auth-google/, 'Apps must expose the shared Google sign-in control');
 assert.match(html, /navi_intelligence_state/, 'Intelligence data must synchronize to the isolated Supabase state table');
 assert.match(html, /navi_indicator_runs/, 'Automatic KPI calculations must persist execution history');
+assert.match(html, /async function renderKpiHistory/, 'KPI execution history must be visible in the dashboard');
 assert.match(html, /function computeAuto/, 'Internal NAVI KPI formulas must be calculated automatically');
 const match = html.match(/(function domainResult\(id\)\{[\s\S]*?\})\nfunction renderCriteria/);
 assert.ok(match, 'domainResult must exist before renderCriteria');
