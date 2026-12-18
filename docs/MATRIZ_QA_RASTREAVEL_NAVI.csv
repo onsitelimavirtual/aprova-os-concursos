@@ -1,0 +1,20 @@
+ID;Caso de teste;Resultado esperado;Status atual;Evidência exigida;Build/commit;Ambiente;Executor;Data;Observações
+SRC-01;Abertura e carregamento inicial;Aplicação abre sem erro e apresenta estado inicial;Declarado aprovado no CSV de origem, sem evidência anexada;Captura ou gravação com URL e console sem erro;;;;;Não reclassificar como execução independente
+SRC-02;Navegação principal;Links e menus levam às áreas corretas;Declarado aprovado no CSV de origem, sem evidência anexada;Roteiro de navegação e capturas das áreas;;;;;Não reclassificar como execução independente
+SRC-03;Layout responsivo;Conteúdo utilizável em celular e desktop;Declarado aprovado no CSV de origem, sem evidência anexada;Capturas mobile e desktop com resolução/modelo;;;;;Dispositivos não identificados no arquivo de origem
+SRC-04;Campos obrigatórios;Entradas inválidas são impedidas com mensagem clara;Declarado aprovado no CSV de origem, sem evidência anexada;Casos válidos/inválidos e mensagens observadas;;;;;Não há valores de entrada registrados
+SRC-05;Estados de erro e vazio;Sistema informa ausência de dados e falhas recuperáveis;Declarado aprovado no CSV de origem, sem evidência anexada;Evidência de estado vazio, erro e recuperação;;;;;Não há cenários detalhados no arquivo de origem
+SRC-06;Acessibilidade básica;Foco visível, rótulos e operação por teclado;Declarado aprovado no CSV de origem, sem evidência anexada;Checklist por tela e gravação de navegação por teclado;;;;;Não há ferramenta ou resultado de auditoria informado
+AUTO-01;Estrutura da plataforma NAVI;Validação estrutural automatizada aprovada;Aprovado pelo GitHub Actions;Execução 50192305879 / job static-quality;1315542f07a410c8d176a37aaeac7f58fcc2ee25;GitHub Actions;;;;Verificação automatizada
+AUTO-02;HTML e JavaScript inline;Validação automatizada aprovada;Aprovado pelo GitHub Actions;Execução 50192305879 / etapa Validate HTML and inline JavaScript;1315542f07a410c8d176a37aaeac7f58fcc2ee25;GitHub Actions;;;;Verificação automatizada
+AUTO-03;Pontuação por evidências;Testes automatizados de pontuação aprovados;Aprovado pelo GitHub Actions;Execução 50192305879 / etapa Test evidence-linked assessment scoring;1315542f07a410c8d176a37aaeac7f58fcc2ee25;GitHub Actions;;;;Testes automatizados, não E2E
+H-01;Login Google real;Autenticação conclui e retorna à área autenticada;Pendente;Gravação/registro do fluxo e identificação da conta de teste;;;;;
+H-02;Isolamento entre duas contas;Conta A não acessa dados de conta B;Pendente;Evidência de leitura/escrita permitida e tentativa cruzada negada;;;;;
+H-03;RLS e autorização;Políticas bloqueiam operações fora do escopo do usuário;Pendente;Resultados de consultas autenticadas com duas contas;;;;;
+H-04;Sincronização concorrente;Conflitos são detectados e tratados sem perda silenciosa;Pendente;Roteiro de edição concorrente e resultado observado;;;;;
+H-05;Backup e restauração;Dados recuperados correspondem ao conjunto de teste;Pendente;Registro de backup, restauração e conferência;;;;;
+H-06;Android e desktop;Fluxos críticos utilizáveis nos dois ambientes;Pendente;Capturas, navegador, dispositivo e resolução;;;;;
+H-07;Regressão funcional;Navegação, validações, estados e acessibilidade aprovados;Pendente;Checklist executado com evidências por módulo;;;;;
+H-08;Google OAuth e redirects;Provider e allowlist configurados corretamente;Pendente;Verificação de configuração sem divulgar segredos;;;;;
+H-09;Revisão final de segurança;Sem exposição de segredos ou permissões indevidas;Pendente;Checklist de segurança e revisão das políticas;;;;;
+H-10;Liberação de produção;PR revisado, merge, publicação e smoke test concluídos;Pendente;Link do merge, deploy e teste pós-publicação;;;;;
