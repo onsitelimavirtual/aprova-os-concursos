@@ -71,7 +71,7 @@ const $=id=>document.getElementById(id);
 function chooseLab(lab){$('project-lab').value=lab;$('builder-title').textContent=defaults[lab].title;$('builder-desc').textContent=defaults[lab].desc;$('construtor').scrollIntoView({behavior:'smooth'});}
 document.querySelectorAll('[data-lab]').forEach(b=>b.addEventListener('click',()=>chooseLab(b.dataset.lab)));
 $('project-lab').addEventListener('change',e=>{const d=defaults[e.target.value];$('builder-title').textContent=d.title;$('builder-desc').textContent=d.desc;});
-function makeBrief(){
+function makeBrief(){activeProjectId=null;
  const lab=$('project-lab').value||'web',d=defaults[lab],name=$('project-name').value.trim()||'Projeto de aprendizagem NAVI';
  const idea=$('project-idea').value.trim(),features=$('project-features').value.trim(),level=$('project-level').value,siteType=$('site-type').value,audience=$('site-audience').value.trim(),pages=$('site-pages').value.trim();
  if(idea.length<20){alert('Descreva a ideia com pelo menos 20 caracteres para gerar um briefing útil.');$('project-idea').focus();return;}
@@ -124,7 +124,7 @@ async function copyBrief(){if(!currentBrief)return false;try{await navigator.cli
 $('copy').addEventListener('click',async()=>{const ok=await copyBrief();$('copy').textContent=ok?'Copiado ✓':'Não foi possível copiar';});
 $('copy-open').addEventListener('click',async()=>{const ok=await copyBrief();$('copy-open').textContent=ok?'Briefing copiado ✓':'Falha ao copiar';if(!ok)alert('Não foi possível copiar automaticamente. Use “Copiar novamente” ou selecione o texto do briefing.');});
 const projectClient=()=>window.NAVI_AUTH?.client||null;
-let savedProjects=[];
+let savedProjects=[],activeProjectId=null;
 const projectStatus=(message)=>{const root=$('saved-projects');root.dataset.status=message;};
 async function migrateLegacyDrafts(){
  const uid=window.NAVI_AUTH_USER_ID,client=projectClient();if(!uid||!client)return;
@@ -155,7 +155,7 @@ async function saveProject(){
  if(!currentBrief)return;
  const button=$('save');button.disabled=true;button.textContent='Salvando…';
  const row={user_id:uid,name:($('project-name').value.trim()||'Projeto NAVI').slice(0,120),lab:['web','apps','cyber'].includes($('project-lab').value)?$('project-lab').value:'web',brief:currentBrief};
- try{const {data,error}=await client.from('navi_projects').insert(row).select('id,name,lab,brief,created_at,updated_at').single();if(error)throw error;savedProjects.unshift(data);renderSaved();button.textContent='Salvo e sincronizado ✓';}
+ try{let result;if(activeProjectId)result=await client.from('navi_projects').update({...row,updated_at:new Date().toISOString()}).eq('id',activeProjectId).select('id,name,lab,brief,created_at,updated_at').single();else result=await client.from('navi_projects').insert(row).select('id,name,lab,brief,created_at,updated_at').single();if(result.error)throw result.error;activeProjectId=result.data.id;savedProjects=[result.data,...savedProjects.filter(x=>x.id!==result.data.id)];renderSaved();button.textContent='Salvo e sincronizado ✓';}
  catch(error){alert('Falha ao salvar no servidor: '+(error.message||'erro desconhecido')+'. O projeto não foi marcado como sincronizado.');button.textContent='Tentar salvar novamente';}
  finally{button.disabled=false;}
 }
@@ -169,7 +169,7 @@ function renderSaved(){
   strong.textContent=item.name;const date=item.created_at?new Date(item.created_at).toLocaleString('pt-BR'):'Data não informada';
   small.textContent=({web:'NAVI Web',apps:'NAVI Apps',cyber:'NAVI Cyber'}[item.lab]||'NAVI')+' · Sincronizado · '+date;info.append(strong,small);
   const actions=document.createElement('div'),open=document.createElement('button'),del=document.createElement('button');
-  open.textContent='Abrir';open.addEventListener('click',()=>{currentBrief=item.brief;$('briefing').textContent=item.brief;$('copy').disabled=false;$('copy-open').disabled=false;$('save').disabled=false;$('project-name').value=item.name;$('project-lab').value=item.lab;$('construtor').scrollIntoView({behavior:'smooth'});});
+  open.textContent='Abrir';open.addEventListener('click',()=>{activeProjectId=item.id;currentBrief=item.brief;$('briefing').textContent=item.brief;$('copy').disabled=false;$('copy-open').disabled=false;$('save').disabled=false;$('project-name').value=item.name;$('project-lab').value=item.lab;$('construtor').scrollIntoView({behavior:'smooth'});});
   del.textContent='Excluir';del.addEventListener('click',async()=>{if(!confirm('Excluir este projeto da sua conta?'))return;const client=projectClient();del.disabled=true;const {error}=await client.from('navi_projects').delete().eq('id',item.id);if(error){alert('Não foi possível excluir: '+error.message);del.disabled=false;return;}savedProjects=savedProjects.filter(x=>x.id!==item.id);renderSaved();});
   actions.append(open,del);row.append(info,actions);root.append(row);
  });
