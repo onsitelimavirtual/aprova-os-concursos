@@ -11,7 +11,7 @@ A auditoria encontrou uma diferença de maturidade entre módulos. A fundação 
 
 A rodada de correção uniformizou a persistência dos quatro laboratórios na tabela `public.navi_projects`, com operações por usuário autenticado e RLS. Foram adicionadas rotinas de migração dos rascunhos locais legados de Apps e Studio, preservando os dados existentes no navegador e sem apagar o armazenamento antigo.
 
-**Situação atual:** implementação integrada na branch de desenvolvimento; aprovação estática de sintaxe JavaScript verificada nesta sessão; GitHub Actions — execução #144 — concluído com sucesso no commit indicado. Ainda não declarar homologação final nem produção liberada antes de CI concluído, configuração OAuth real e testes E2E autenticados.
+**Situação atual:** implementação integrada na branch de desenvolvimento; aprovação estática de sintaxe JavaScript verificada nesta sessão; GitHub Actions — execução #144 — concluído com sucesso no commit indicado. Ainda não declarar homologação final nem produção liberada antes de configuração OAuth real e testes E2E autenticados.
 
 ## 2. Correções implementadas nesta rodada
 
@@ -42,7 +42,12 @@ A rodada de correção uniformizou a persistência dos quatro laboratórios na t
 - Histórico remoto limitado à conta autenticada.
 - O laboratório continua exclusivamente sintético: nenhuma varredura, contenção ou ação em sistemas reais.
 
-### 2.5 Banco de dados — compatibilidade entre laboratórios\n- A auditoria identificou que a constraint de `navi_projects.lab` permitia apenas `web`, `apps` e `cyber`. Isso bloquearia silenciosamente a persistência do NAVI Studio.\n- A constraint foi ampliada de forma não destrutiva para aceitar também `studio`. A definição foi confirmada por consulta SQL após a migration.\n- A migration correspondente foi versionada em `supabase/migrations/202612180002_navi_projects_allow_studio.sql`.\n\n### 2.6 Inteligência NAVI e avaliações
+### 2.5 Banco de dados — compatibilidade entre laboratórios
+- A auditoria identificou que a constraint de `navi_projects.lab` permitia apenas `web`, `apps` e `cyber`. Isso bloquearia silenciosamente a persistência do NAVI Studio.
+- A constraint foi ampliada de forma não destrutiva para aceitar também `studio`. A definição foi confirmada por consulta SQL após a migration.
+- A migration correspondente foi versionada em `supabase/migrations/202612180002_navi_projects_allow_studio.sql`.
+
+### 2.6 Inteligência NAVI e avaliações
 - Não foram alterados os critérios, fórmulas ou dados existentes das avaliações do Intelligence Engine nesta rodada.
 - O estado do Intelligence continua persistido em `navi_intelligence_state`.
 - Indicadores e histórico continuam em `navi_indicators` e `navi_indicator_runs`.
@@ -64,14 +69,14 @@ A consulta SQL às políticas RLS confirmou:
 - `navi_indicators` e `navi_indicator_runs`: políticas vinculadas ao usuário autenticado.
 - As quatro tabelas consultadas estão com RLS habilitada.
 
-A estrutura foi consultada no projeto Supabase compartilhado `xacuawtdrdqjoyxmkykg`. Nenhuma configuração global de autenticação foi alterada nesta rodada. O projeto compartilhado exige cautela porque atende outros produtos Lima Virtual.
+A constraint `navi_projects_lab_check` foi atualizada e verificada por SQL para permitir `web`, `apps`, `cyber` e `studio`. A estrutura foi consultada no projeto Supabase compartilhado `xacuawtdrdqjoyxmkykg`. Nenhuma configuração global de autenticação foi alterada nesta rodada. O projeto compartilhado exige cautela porque atende outros produtos Lima Virtual.
 
 ## 5. Verificações executadas nesta rodada
 
 - Leitura e revisão dos fluxos de persistência dos quatro módulos.
 - Verificação estática de sintaxe dos scripts inline em Web, Apps, Studio, Cyber e Intelligence: **sem erros de sintaxe detectados**.
 - Expansão do teste automatizado para cobrir operações remotas de Web, Apps, Studio e Cyber, migração legada e escopo por conta.
-- Execução do GitHub Actions associada ao commit `48f4a6dc556f56504b5077f0c86461cad93bbf64`: acompanhar o resultado no PR antes de encerrar o gate.
+- Execução do GitHub Actions #144: **sucesso** no commit `4162e9e397190b3fb23de385cd9632726b6cf082`; as três etapas do Quality Gate foram aprovadas.
 
 A validação estática não equivale a E2E em navegador. Não foram simulados nesta rodada login OAuth real, concorrência entre dispositivos nos novos módulos, backup/restauração ou navegação física em Android.
 
