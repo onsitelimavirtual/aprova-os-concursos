@@ -30,9 +30,10 @@ O Client Secret deve ser inserido somente no painel do Supabase/Google conforme 
 ## Limites operacionais que permanecem
 
 - O Supabase é compartilhado com outros produtos Lima Virtual. O provedor OAuth é configuração de autenticação no nível do projeto e deve ser coordenado com os demais usos.
-- Não existe ainda schema NAVI aplicado, organização/tenant, memberships, papéis efetivos nem RLS de dados NAVI em produção.
-- Portanto, o login Google cria uma sessão de identidade, mas ainda não representa autorização para acessar dados de uma organização nem persistência de avaliações/evidências no banco.
-- Dados do Intelligence Engine e Studio continuam locais no navegador até a integração de dados remotos e a migração segura.
+- O schema operacional de projetos NAVI e as tabelas do Intelligence já estão aplicados no projeto Supabase compartilhado, com RLS e políticas por usuário nas tabelas verificadas. A tabela `navi_projects` suporta os laboratórios Web, Apps, Cyber e Studio.
+- A persistência remota está implementada na branch para projetos Web, Apps e Studio e para histórico de exercícios Cyber; o Intelligence Engine também sincroniza estado e indicadores.
+- Isso não substitui um modelo corporativo multi-organização: organizações/tenants, memberships e papéis organizacionais ainda não foram implementados nem homologados.
+- O frontend Google OAuth cria uma sessão de identidade somente quando o provider estiver habilitado e os redirects autorizados. A autorização dos dados continua dependente de RLS, e os testes E2E autenticados ainda precisam ser executados.
 - O login não deve ser anunciado como autenticação operacional homologada antes do teste real com credenciais Google e URLs autorizadas.
 
 ## Testes de aceite após habilitação do provedor
@@ -46,4 +47,4 @@ O Client Secret deve ser inserido somente no painel do Supabase/Google conforme 
 - [ ] Testes de identidade/claims e autorização multi-organização após RLS.
 - [ ] Nenhum dado privado exposto por chave publishable sem política RLS.
 
-**Status:** frontend OAuth implementado na branch; provedor Google e redirect URLs externos pendentes; autorização organizacional e dados remotos ainda não homologados.
+**Status:** frontend OAuth implementado na branch; provedor Google e redirect URLs externos pendentes. Persistência remota por usuário e RLS estão implementadas nas tabelas verificadas; homologação E2E com OAuth e duas contas continua pendente. O modelo multi-organização ainda não faz parte desta entrega.
