@@ -1,104 +1,103 @@
-# NAVI — Relatório de entrega técnica e situação de homologação
+# NAVI — Relatório consolidado de auditoria e fechamento técnico
 
-**Data de referência:** 17/12/2026  
-**Repositório:** https://github.com/onsitelimavirtual/navi-educacional  
 **Branch:** `feature/navi-intelligence-v4`  
-**Pull request:** [#11 — NAVI v4.0](https://github.com/onsitelimavirtual/navi-educacional/pull/11)  
-**Commit auditado:** `1315542f07a410c8d176a37aaeac7f58fcc2ee25`  
+**PR:** [#11 — NAVI v4.0](https://github.com/onsitelimavirtual/navi-educacional/pull/11)  
+**Commit da rodada de integração:** `48f4a6dc556f56504b5077f0c86461cad93bbf64`  
 **Produção:** https://onsitelimavirtual.github.io/navi-educacional/
 
 ## 1. Parecer executivo
 
-A evolução técnica descrita neste relatório está implementada na branch de desenvolvimento e passou pelo Quality Gate automatizado do GitHub Actions, tanto no evento `push` quanto no evento `pull_request` para o commit auditado. O PR #11 permanece aberto e em rascunho; não foi incorporado à branch de produção e não há comprovação de publicação dessa revisão no endereço público.
+A auditoria encontrou uma diferença de maturidade entre módulos. A fundação de identidade, RLS e Intelligence Engine estava mais avançada do que os módulos Apps, Studio e Cyber. O fluxo Web também criava projetos remotos, mas não atualizava o registro aberto: salvar novamente criava uma nova linha.
 
-**Situação: pronta para homologação funcional assistida; não homologada para liberação geral.** Não se declara conclusão integral enquanto os testes E2E autenticados, o isolamento real entre contas e os procedimentos de recuperação não forem executados e registrados.
+A rodada de correção uniformizou a persistência dos quatro laboratórios na tabela `public.navi_projects`, com operações por usuário autenticado e RLS. Foram adicionadas rotinas de migração dos rascunhos locais legados de Apps e Studio, preservando os dados existentes no navegador e sem apagar o armazenamento antigo.
 
-## 2. Escopo técnico entregue na branch
+**Situação atual:** implementação integrada na branch de desenvolvimento; aprovação estática de sintaxe JavaScript verificada nesta sessão; execução do GitHub Actions para o commit indicado em andamento no momento da atualização deste documento. Ainda não declarar homologação final nem produção liberada antes de CI concluído, configuração OAuth real e testes E2E autenticados.
 
-### 2.1 Intelligence Engine e avaliação por evidências
-- Associação de evidências a critérios e domínios correspondentes.
-- Consideração de evidência revisada na pontuação somente quando vinculada ao critério/domínio aplicável.
-- Cálculo do denominador limitado aos critérios efetivamente avaliados; resultado sem pontuação quando nenhum critério foi avaliado.
-- Geração de ações de melhoria condicionada a critérios avaliados parcialmente ou sem evidência verificada.
-- Indicadores derivados dos dados internos: maturidade, cobertura de evidências revisadas, critérios avaliados, evidências revisadas e ações abertas.
+## 2. Correções implementadas nesta rodada
 
-### 2.2 Persistência, indicadores e histórico
-- Estado do Intelligence sincronizado com a tabela `public.navi_intelligence_state`, por usuário autenticado, com cache local de contingência.
-- Registro de definições em `public.navi_indicators` e de execuções em `public.navi_indicator_runs`.
-- Histórico recente com fórmula, fonte, período, situação e data de cálculo.
-- RLS habilitada nas três tabelas NAVI citadas e políticas por `auth.uid() = user_id`, conforme a configuração registrada no trabalho.
+### 2.1 NAVI Web
+- Abertura de projeto preserva o ID remoto.
+- Salvar projeto aberto usa UPDATE no mesmo registro.
+- Projeto novo continua usando INSERT.
+- Exclusão remota permanece disponível.
+- Migração dos rascunhos legados continua antes da listagem.
 
-**Limite:** os indicadores são calculados a partir dos dados internos do NAVI. Não há conectores de telemetria corporativa de terceiros nem execução agendada no servidor. O recálculo ocorre na abertura e após alterações, ou sob demanda.
+### 2.2 NAVI Apps
+- Rascunhos passaram de armazenamento apenas local para persistência em `navi_projects`, com `lab='apps'`.
+- Criar, carregar, editar, atualizar e excluir rascunhos remotos.
+- Abertura de rascunho carrega os campos para edição.
+- Migração do rascunho local anterior por usuário, sem removê-lo do navegador.
+- A lista é recarregável e vinculada à sessão autenticada.
 
-### 2.3 Autenticação e áreas de aprendizagem
-- Integração do fluxo de autenticação Supabase/Google nos módulos indicados pela implementação.
-- Inicialização dos módulos aguardando a resolução de `NAVI_AUTH_READY`.
-- Rascunhos do NAVI Apps associados a uma chave local por usuário autenticado.
+### 2.3 NAVI Studio
+- Portfólio passou a carregar projetos de `navi_projects`, com `lab='studio'`.
+- Criar, abrir, atualizar e excluir projetos remotamente.
+- Exportação passa a usar os registros sincronizados.
+- Importação grava projetos na conta autenticada.
+- Migração dos projetos locais legados por usuário, mantendo a origem local.
 
-**Limite importante:** a chave local por usuário não equivale a isolamento remoto de dados. O fluxo de login depende de Google OAuth habilitado e de URLs de redirecionamento autorizadas no painel Supabase/Google. A validação funcional dessas configurações e de duas contas distintas ainda precisa ser feita em ambiente real.
+### 2.4 NAVI Cyber
+- Incluídos controles de autenticação NAVI.
+- Relatórios de exercícios defensivos simulados podem ser gravados em `navi_projects`, com `lab='cyber'`.
+- Histórico remoto limitado à conta autenticada.
+- O laboratório continua exclusivamente sintético: nenhuma varredura, contenção ou ação em sistemas reais.
 
-### 2.4 Tutoriais e navegação
-- Inclusão/ajuste de tutoriais com ligações para Web, Apps, Cyber, Studio e Intelligence Engine.
-- Ajustes de caminhos relativos para navegação entre módulos.
+### 2.5 Inteligência NAVI e avaliações
+- Não foram alterados os critérios, fórmulas ou dados existentes das avaliações do Intelligence Engine nesta rodada.
+- O estado do Intelligence continua persistido em `navi_intelligence_state`.
+- Indicadores e histórico continuam em `navi_indicators` e `navi_indicator_runs`.
+- Os testes anteriores de pontuação por evidências permanecem no conjunto de regressão.
 
-## 3. Resultado do Quality Gate automatizado
+## 3. Preservação das avaliações e QA anterior
 
-Para o commit `1315542f07a410c8d176a37aaeac7f58fcc2ee25`:
+Os seis casos do QA Lab — carregamento inicial, navegação principal, responsividade, campos obrigatórios, estados de erro/vazio e acessibilidade básica — permanecem registrados como **aprovados na homologação manual reportada pelo usuário e mostrada nas evidências visuais da conversa**.
 
-| Evento | Execução | Resultado |
-|---|---:|---|
-| push | 50192298443 | Sucesso |
-| pull_request | 50192305879 | Sucesso |
+Esses resultados não foram zerados, reabertos nem reclassificados como falhas. A nova bateria técnica é complementar e possui IDs próprios. Testes de persistência, autenticação, RLS e sincronização não substituem nem invalidam os seis casos anteriores.
 
-Etapas aprovadas na execução de pull request:
-1. Validate NAVI platform structure.
-2. Validate HTML and inline JavaScript.
-3. Test evidence-linked assessment scoring.
+Também permanece registrado o teste manual reportado pelo usuário de sincronização entre dois dispositivos e isolamento entre contas no fluxo de projetos Web. A rodada atual amplia esse fluxo para Apps, Studio e Cyber; esses módulos ainda precisam de confirmação funcional em navegador real.
 
-Isso comprova a aprovação dessas verificações automatizadas para o commit indicado. Não comprova, por si só, testes manuais de navegador, OAuth real, Android, duas contas, backup/restauração ou experiência de produção.
+## 4. Banco e segurança
 
-## 4. Tratamento dos arquivos de QA fornecidos
+A consulta SQL às políticas RLS confirmou:
+- `navi_projects`: SELECT, INSERT, UPDATE e DELETE restritos a `auth.uid() = user_id`.
+- `navi_intelligence_state`: política de gerenciamento vinculada ao usuário autenticado.
+- `navi_indicators` e `navi_indicator_runs`: políticas vinculadas ao usuário autenticado.
+- As quatro tabelas consultadas estão com RLS habilitada.
 
-O documento de projeto recebido contém os campos Problema, Usuários, Resultado esperado, Restrições e Critérios de aceite como “A definir”; o próprio documento calcula índice heurístico 0/100 e lista lacunas de escopo. Portanto, ele não constitui uma especificação funcional completa.
+A estrutura foi consultada no projeto Supabase compartilhado `xacuawtdrdqjoyxmkykg`. Nenhuma configuração global de autenticação foi alterada nesta rodada. O projeto compartilhado exige cautela porque atende outros produtos Lima Virtual.
 
-A matriz CSV recebida contém seis casos marcados como “Aprovado”: abertura, navegação, responsividade, campos obrigatórios, estados de erro/vazio e acessibilidade básica. Entretanto, não informa versão/build, ambiente, data, executor ou evidência. Os estados são preservados como **declarados no arquivo de origem**, não como testes independentemente comprovados. A matriz complementar deve ser preenchida durante a homologação real.
+## 5. Verificações executadas nesta rodada
 
-## 5. Pendências obrigatórias antes da liberação
+- Leitura e revisão dos fluxos de persistência dos quatro módulos.
+- Verificação estática de sintaxe dos scripts inline em Web, Apps, Studio, Cyber e Intelligence: **sem erros de sintaxe detectados**.
+- Expansão do teste automatizado para cobrir operações remotas de Web, Apps, Studio e Cyber, migração legada e escopo por conta.
+- Execução do GitHub Actions associada ao commit `48f4a6dc556f56504b5077f0c86461cad93bbf64`: acompanhar o resultado no PR antes de encerrar o gate.
 
-| ID | Verificação | Evidência de conclusão exigida |
+A validação estática não equivale a E2E em navegador. Não foram simulados nesta rodada login OAuth real, concorrência entre dispositivos nos novos módulos, backup/restauração ou navegação física em Android.
+
+## 6. Pendências externas e critérios objetivos de encerramento
+
+| ID | Pendência | Responsabilidade / evidência |
 |---|---|---|
-| H-01 | Login Google em navegador real | gravação/registro de fluxo, usuário e retorno à aplicação |
-| H-02 | Duas contas independentes | evidência de que conta A não lê nem altera dados da conta B |
-| H-03 | RLS e autorização | testes autenticados de leitura/escrita por usuário e tentativa cruzada negada |
-| H-04 | Sincronização concorrente | teste de edição em sessões/dispositivos distintos e comportamento de conflito documentado |
-| H-05 | Backup e restauração | procedimento executado em ambiente de teste, com conferência dos dados recuperados |
-| H-06 | Mobile e desktop | evidências dos fluxos críticos em Android/mobile e desktop |
-| H-07 | Regressão funcional | navegação, validações, estados vazio/erro/sucesso e acessibilidade básica |
-| H-08 | Configuração OAuth | provider e redirect allowlist confirmados sem expor segredos |
-| H-09 | Segurança final | revisão de políticas, permissões, exposição de chaves e logs |
-| H-10 | Liberação | PR revisado, merge autorizado, publicação observada e smoke test pós-publicação |
+| EXT-01 | Habilitar Google Provider e Client ID/Secret no painel Supabase/Google | Administrador; confirmar sem expor segredo |
+| EXT-02 | Autorizar Redirect URLs do NAVI no Supabase | Administrador; validar callback e retorno |
+| E2E-01 | Login, logout, sessão renovada e rotas autenticadas | Teste real com conta de homologação |
+| E2E-02 | CRUD remoto em Web, Apps, Studio e Cyber em dois dispositivos | Criar, abrir, editar e excluir com a mesma conta |
+| SEC-01 | Tentativa cruzada com duas contas distintas | Comprovar leitura/escrita negadas entre contas |
+| OPS-01 | Concorrência, backup e restauração | Executar em ambiente de teste e registrar evidências |
+| REL-01 | Merge e publicação | Somente após CI verde, OAuth e E2E aprovados; smoke test pós-publicação |
 
-## 6. Critérios de aceite para encerramento
-
-A homologação somente poderá receber status “Aprovada para produção” quando:
-- Todos os itens H-01 a H-10 estiverem concluídos ou formalmente dispensados com justificativa.
-- Evidências estiverem vinculadas ao commit e ao ambiente testado.
-- Nenhuma falha crítica/alta permanecer aberta.
-- O teste de isolamento entre contas for aprovado.
-- Houver plano de rollback e recuperação verificado.
-- O PR for revisado e incorporado, seguido de verificação da publicação real.
+**Dependência externa importante:** o segredo OAuth não deve ser enviado pelo chat nem gravado no repositório. A configuração é feita diretamente no painel administrativo.
 
 ## 7. Estado de publicação
 
-- PR #11: aberto, rascunho, mergeable no momento da consulta.
-- Branch de trabalho: `feature/navi-intelligence-v4`.
-- Commit auditado: `1315542f07a410c8d176a37aaeac7f58fcc2ee25`.
-- Produção: não alterada por esta entrega.
-- Não foi executado merge nem publicação nesta etapa.
+- Branch de desenvolvimento: `feature/navi-intelligence-v4`.
+- PR #11: aberto; não mesclado.
+- Produção: preservada, sem publicação desta rodada.
+- O merge não deve ocorrer enquanto as pendências externas e os testes de segurança/E2E permanecerem sem evidência.
 
-## 8. Próxima ação operacional
+## 8. Conclusão
 
-Executar sessão de homologação acompanhada com duas contas Google de teste, navegador desktop e Android, validar políticas RLS, testar recuperação e registrar evidências na matriz complementar. Após aprovação, revisar e promover o PR #11 e executar smoke test no endereço público.
+O impedimento estrutural identificado — persistência desigual entre os módulos e ausência de UPDATE no fluxo Web — foi tratado no código da branch. As avaliações anteriores foram preservadas. O restante do fechamento está claramente separado entre verificação automatizada, homologação funcional e configuração externa de OAuth.
 
----
-**Conclusão:** há entrega de código e Quality Gate automatizado aprovado no commit auditado. A homologação de produção permanece pendente dos testes reais listados. Este parecer não certifica segurança absoluta, conformidade independente nem funcionamento de integrações externas não testadas.
+Não há justificativa para reabrir os seis casos já aprovados por causa destas integrações novas. O encerramento depende agora de um conjunto finito e explícito de evidências, não de expansão indefinida do escopo.
