@@ -2,7 +2,7 @@
 
 **Branch:** `feature/navi-intelligence-v4`  
 **PR:** [#11 — NAVI v4.0](https://github.com/onsitelimavirtual/navi-educacional/pull/11)  
-**Commit da rodada de integração:** `48f4a6dc556f56504b5077f0c86461cad93bbf64`  
+**Commit da rodada de integração:** `4162e9e397190b3fb23de385cd9632726b6cf082`  
 **Produção:** https://onsitelimavirtual.github.io/navi-educacional/
 
 ## 1. Parecer executivo
@@ -11,7 +11,7 @@ A auditoria encontrou uma diferença de maturidade entre módulos. A fundação 
 
 A rodada de correção uniformizou a persistência dos quatro laboratórios na tabela `public.navi_projects`, com operações por usuário autenticado e RLS. Foram adicionadas rotinas de migração dos rascunhos locais legados de Apps e Studio, preservando os dados existentes no navegador e sem apagar o armazenamento antigo.
 
-**Situação atual:** implementação integrada na branch de desenvolvimento; aprovação estática de sintaxe JavaScript verificada nesta sessão; execução do GitHub Actions para o commit indicado em andamento no momento da atualização deste documento. Ainda não declarar homologação final nem produção liberada antes de CI concluído, configuração OAuth real e testes E2E autenticados.
+**Situação atual:** implementação integrada na branch de desenvolvimento; aprovação estática de sintaxe JavaScript verificada nesta sessão; GitHub Actions — execução #144 — concluído com sucesso no commit indicado. Ainda não declarar homologação final nem produção liberada antes de CI concluído, configuração OAuth real e testes E2E autenticados.
 
 ## 2. Correções implementadas nesta rodada
 
@@ -42,7 +42,7 @@ A rodada de correção uniformizou a persistência dos quatro laboratórios na t
 - Histórico remoto limitado à conta autenticada.
 - O laboratório continua exclusivamente sintético: nenhuma varredura, contenção ou ação em sistemas reais.
 
-### 2.5 Inteligência NAVI e avaliações
+### 2.5 Banco de dados — compatibilidade entre laboratórios\n- A auditoria identificou que a constraint de `navi_projects.lab` permitia apenas `web`, `apps` e `cyber`. Isso bloquearia silenciosamente a persistência do NAVI Studio.\n- A constraint foi ampliada de forma não destrutiva para aceitar também `studio`. A definição foi confirmada por consulta SQL após a migration.\n- A migration correspondente foi versionada em `supabase/migrations/202612180002_navi_projects_allow_studio.sql`.\n\n### 2.6 Inteligência NAVI e avaliações
 - Não foram alterados os critérios, fórmulas ou dados existentes das avaliações do Intelligence Engine nesta rodada.
 - O estado do Intelligence continua persistido em `navi_intelligence_state`.
 - Indicadores e histórico continuam em `navi_indicators` e `navi_indicator_runs`.
