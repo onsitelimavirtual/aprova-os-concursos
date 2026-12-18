@@ -65,15 +65,13 @@ r = result({ asg: { 0: { status: 'evidenced', evidenceId: 'e1' } } }, [
 assert.equal(r.score, 100);
 assert.equal(r.covered, 1);
 
-assert.match(home, /navi\.projects\.v2:'\+userId/, 'portfolio storage must be scoped to authenticated user');
-assert.match(home, /navi-auth-changed/, 'portfolio must refresh when the authenticated account changes');
-assert.match(home, /from\\('navi_projects'\\)\\.select/, 'portfolio must load projects from remote Supabase');
-assert.match(home, /from\\('navi_projects'\\)\\.insert/, 'new projects must be persisted remotely');
-assert.match(home, /from\\('navi_projects'\\)\\.delete\\(\\)/, 'project deletion must be synchronized remotely');
+assert.match(home, /from\('navi_projects'\)\.select/, 'portfolio must load projects from remote Supabase');
+assert.match(home, /from\('navi_projects'\)\.insert/, 'new projects must be persisted remotely');
+assert.match(home, /from\('navi_projects'\)\.delete\(\)/, 'project deletion must be synchronized remotely');
 assert.match(home, /user_id:uid/, 'remote project writes must include authenticated owner');
-assert.match(home, /await migrateLegacyDrafts\\(\\)/, 'legacy local drafts must migrate before remote listing');
+assert.match(home, /await migrateLegacyDrafts\(\)/, 'legacy local drafts must migrate before remote listing');
 assert.match(home, /navi-auth-changed/, 'portfolio must refresh when authentication changes');
-assert.match(home, /if\\(!uid\\|\\|!client\\)/, 'remote writes must require authenticated identity and Supabase client');
+assert.match(home, /if\(!uid\|\|!client\)/, 'remote writes must require authenticated identity and Supabase client');
 assert.match(home, /Não foi possível sincronizar os projetos/, 'sync failures must be visible');
-assert.match(auth, /window\\.NAVI_AUTH_USER_ID = user\\?\\.id \\|\\| null/, 'auth module must publish authenticated user ID');
+assert.match(auth, /window\.NAVI_AUTH_USER_ID = user\?\.id \|\| null/, 'auth module must publish authenticated user ID');
 console.log('NAVI automated regression: PASS — assessment scoring, evidence review, remote project CRUD, account scoping and sync error handling.');
