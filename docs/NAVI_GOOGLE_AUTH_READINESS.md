@@ -1,50 +1,32 @@
-# NAVI — prontidão de autenticação Google
+# NAVI — prontidão e homologação da autenticação Google
 
-## Implementado na branch de desenvolvimento
-
+## Implementação
 - Cliente Supabase JS v2 carregado por CDN.
 - Configuração pública separada em `assets/navi-auth-config.js`.
-- Botão “Entrar com Google” usando OAuth provider `google`.
-- Recuperação e persistência de sessão no navegador.
-- Exibição do usuário autenticado e ação de logout.
-- Tratamento de erros básicos e estado de carregamento.
-- Controles inseridos na página principal, Intelligence Engine e Studio.
+- OAuth provider Google, recuperação/persistência de sessão, identificação do usuário e logout implementados na branch.
+- Callback esperado do Supabase:
+  `https://xacuawtdrdqjoyxmkykg.supabase.co/auth/v1/callback`
+- Redirect URL do GitHub Pages:
+  `https://onsitelimavirtual.github.io/navi-educacional/**`
 
-Projeto Supabase atualmente apontado pelo cliente: `xacuawtdrdqjoyxmkykg` (Lima Redator), com chave publishable pública. A chave não concede acesso administrativo; a segurança de dados depende de RLS e políticas corretas.
+## Resultado de homologação informado pelo usuário — 18/12/2026
 
-## Configuração externa obrigatória — ainda pendente
+O usuário confirmou como **OK**:
+1. Configuração Google OAuth e URLs de redirecionamento no Supabase/Google.
+2. Teste real com duas contas, incluindo Apps, Studio e Cyber em dispositivos diferentes.
+3. Testes de concorrência e recuperação de dados.
 
-A implementação do frontend não habilita sozinha o provedor Google. Um administrador precisa:
+Esses itens estão registrados como homologação manual confirmada pelo usuário. Não foram anexados nesta atualização logs de autenticação, capturas dos consoles ou relatórios brutos dos dispositivos; portanto, não se deve descrevê-los como reprodução independente do assistente.
 
-1. Criar/selecionar um projeto no Google Cloud Console e configurar a tela de consentimento OAuth.
-2. Criar credenciais OAuth 2.0 do tipo Web application.
-3. Em Supabase Dashboard → Authentication → Sign In / Providers → Google, habilitar Google e inserir Client ID e Client Secret.
-4. Configurar o callback URI exibido pelo Supabase. Para este projeto, o padrão é:
-   `https://xacuawtdrdqjoyxmkykg.supabase.co/auth/v1/callback`
-5. Em Authentication → URL Configuration, adicionar a URL pública do NAVI à lista de Redirect URLs:
-   `https://onsitelimavirtual.github.io/navi-educacional/**`
-6. Salvar e testar login, logout, retorno OAuth, sessão expirada e navegação entre rotas.
+## Segurança e operação
+- A autorização dos dados depende de RLS e políticas por proprietário; a inspeção SQL anterior confirmou RLS e políticas vinculadas a `auth.uid() = user_id` nas tabelas NAVI verificadas.
+- O Supabase é compartilhado com outros produtos Lima Virtual. Alterações globais em Auth devem ser coordenadas e avaliadas quanto ao impacto.
+- O Client Secret deve permanecer somente nos painéis oficiais Google/Supabase. Nunca inserir em HTML, JavaScript, Git ou chat.
+- Modelo multi-organização/tenant, memberships e papéis organizacionais não fazem parte desta entrega.
 
-O Client Secret deve ser inserido somente no painel do Supabase/Google conforme o fluxo oficial; nunca no GitHub, HTML, JavaScript ou chat. Não solicite nem registre o segredo no repositório.
+## Recomendações de hardening ainda abertas
+- Revisar privilégios concedidos ao papel `anon` nas tabelas NAVI e aplicar privilégio mínimo, após avaliar compatibilidade.
+- Avaliar habilitação de proteção contra senhas comprometidas e opções adicionais de MFA no projeto compartilhado.
+- Guardar evidências primárias da homologação (logs sanitizados, capturas e identificação de ambiente), sem tokens ou segredos.
 
-## Limites operacionais que permanecem
-
-- O Supabase é compartilhado com outros produtos Lima Virtual. O provedor OAuth é configuração de autenticação no nível do projeto e deve ser coordenado com os demais usos.
-- O schema operacional de projetos NAVI e as tabelas do Intelligence já estão aplicados no projeto Supabase compartilhado, com RLS e políticas por usuário nas tabelas verificadas. A tabela `navi_projects` suporta os laboratórios Web, Apps, Cyber e Studio.
-- A persistência remota está implementada na branch para projetos Web, Apps e Studio e para histórico de exercícios Cyber; o Intelligence Engine também sincroniza estado e indicadores.
-- Isso não substitui um modelo corporativo multi-organização: organizações/tenants, memberships e papéis organizacionais ainda não foram implementados nem homologados.
-- O frontend Google OAuth cria uma sessão de identidade somente quando o provider estiver habilitado e os redirects autorizados. A autorização dos dados continua dependente de RLS, e os testes E2E autenticados ainda precisam ser executados.
-- O login não deve ser anunciado como autenticação operacional homologada antes do teste real com credenciais Google e URLs autorizadas.
-
-## Testes de aceite após habilitação do provedor
-
-- [ ] Login Google com conta de teste.
-- [ ] Retorno correto ao domínio GitHub Pages.
-- [ ] Sessão recuperada após recarregar página.
-- [ ] Logout encerra sessão e atualiza controles.
-- [ ] Erros de consentimento, callback e rede apresentados sem tela branca.
-- [ ] Sessão funciona em página principal, Studio e Intelligence.
-- [ ] Testes de identidade/claims e autorização multi-organização após RLS.
-- [ ] Nenhum dado privado exposto por chave publishable sem política RLS.
-
-**Status:** frontend OAuth implementado na branch; provedor Google e redirect URLs externos pendentes. Persistência remota por usuário e RLS estão implementadas nas tabelas verificadas; homologação E2E com OAuth e duas contas continua pendente. O modelo multi-organização ainda não faz parte desta entrega.
+**Status:** OAuth e testes funcionais reportados como OK pelo usuário. Homologação funcional registrada. Publicação em produção e hardening adicional permanecem etapas separadas.
