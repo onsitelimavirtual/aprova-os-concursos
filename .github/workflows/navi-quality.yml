@@ -1,9 +1,9 @@
 name: NAVI Quality Gate
 on:
   pull_request:
-    branches: [oportunidades, feature/navi-2.0-value-platform, feature/navi-intelligence-engine-v1]
+    branches: [oportunidades, feature/navi-2.0-value-platform, feature/navi-intelligence-engine-v1, feature/navi-intelligence-v4]
   push:
-    branches: [feature/navi-platform-foundation-v1]
+    branches: [feature/navi-platform-foundation-v1, feature/navi-intelligence-v4]
 permissions:
   contents: read
 jobs:
@@ -18,3 +18,7 @@ jobs:
           node-version: 22
       - name: Validate NAVI platform structure
         run: node scripts/validate-platform.mjs
+      - name: Validate HTML and inline JavaScript
+        run: node scripts/validate-html.mjs
+      - name: Test evidence-linked assessment scoring
+        run: node scripts/test-navi-assessment.mjs
