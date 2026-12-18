@@ -13,7 +13,7 @@ assert.match(studio, /navi\.studio\.projects\.v3:'\+window\.NAVI_AUTH_USER_ID/, 
 assert.match(studio, /if\(!window\.NAVI_AUTH_USER_ID\)/, 'Studio save must require an authenticated account');
 assert.match(studio, /navi-auth-changed/, 'Studio portfolio must refresh after authentication changes');
 assert.match(apps, /navi\.apps\.draft\.v2:'\+window\.NAVI_AUTH_USER_ID/, 'Apps drafts must be scoped to the authenticated account');
-assert.match(apps, /NAVI_AUTH_READY\.then/, 'Apps must wait for session resolution before loading drafts');
+assert.match(apps, /await window\.NAVI_AUTH_READY/, 'Apps must wait for session resolution before loading drafts');
 assert.match(apps, /data-auth-google/, 'Apps must expose the shared Google sign-in control');
 assert.match(html, /navi_intelligence_state/, 'Intelligence data must synchronize to the isolated Supabase state table');
 assert.match(html, /navi_indicator_runs/, 'Automatic KPI calculations must persist execution history');
