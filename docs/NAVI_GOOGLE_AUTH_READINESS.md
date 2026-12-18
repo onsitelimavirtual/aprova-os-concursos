@@ -9,7 +9,7 @@
 - Redirect URL do GitHub Pages:
   `https://onsitelimavirtual.github.io/navi-educacional/**`
 
-## Resultado de homologação informado pelo usuário — 18/12/2026
+## Resultado de homologação informado pelo usuário — 17/12/2026
 
 O usuário confirmou como **OK**:
 1. Configuração Google OAuth e URLs de redirecionamento no Supabase/Google.
